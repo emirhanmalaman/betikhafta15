@@ -1,0 +1,31 @@
+import random
+
+mahkumlar = []
+serbest_kalanlar = []
+infaz_edilen = ""
+for i in range(6):
+    sec = input("okunan mahkum ismini yaz: ")
+    mahkumlar.append(sec)
+    print("secilen mahkum {} sahneye çıkarıldı".format(sec))
+    print("ss subayı silahı çıkarıp rus ruletine hazır hale getirir")
+
+silah_patladi = False
+sayac = 1
+r = random.randint(1, 6)
+
+while silah_patladi == False:
+
+    if r == sayac:
+        print("booom .... {}. mahkum öldü diğerleri kurtuldu".format(sayac))
+        silah_patladi = True
+        infaz_edilen=mahkumlar[sayac - 1]
+
+    else:
+        print("TIK     {}. mahkum kurtuldu {}. sıradakine geçildi".format(sayac, sayac + 1))
+
+        serbest_kalanlar.append(mahkumlar[sayac - 1])
+
+        sayac = sayac + 1
+
+print(serbest_kalanlar)
+print(infaz_edilen)
